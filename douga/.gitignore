@@ -1,0 +1,7 @@
+# photos, fonts, music, frames and finished videos stay out of this public repository
+app/tex
+app/fonts
+work
+*.mp3
+*.wav
+*.mp4

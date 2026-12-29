@@ -1,0 +1,7 @@
+// node render.js outdir worker nworkers [f0 f1]   frame files f00000.jpg ...  (contiguous chunks, skips files that already exist)
+const {chromium}=require('playwright');const serve=require('./mvserve.js');const fs=require('fs');
+(async()=>{const [out,wi,nw,a,z]=[process.argv[2],+process.argv[3],+process.argv[4],process.argv[5],process.argv[6]];fs.mkdirSync(out,{recursive:true});const [srv,port]=await serve(require('path').join(__dirname,'..','app'));
+const br=await chromium.launch({args:['--use-angle=swiftshader','--enable-unsafe-swiftshader','--ignore-gpu-blocklist']});const p=await br.newPage({viewport:{width:1080,height:1920}});p.on('pageerror',e=>console.log('ERR',e.message));
+await p.goto(`http://127.0.0.1:${port}/index.html`);await p.evaluate(()=>film.init());const cdp=await p.context().newCDPSession(p);const FPS=30,N=Math.round(174*60/126*FPS);const f0=a?+a:0,f1=z?+z:N;const L=f1-f0,s=f0+Math.floor(L*wi/nw),e=f0+Math.floor(L*(wi+1)/nw);const t0=Date.now();let n=0;
+for(let f=s;f<e;f++){const fn=`${out}/f${String(f).padStart(5,'0')}.jpg`;if(fs.existsSync(fn))continue;const t=(f+.0)/FPS;await p.evaluate(async t=>{await film.prep(t-.2,t+.4);film.seek(t);},t);const r=await cdp.send('Page.captureScreenshot',{format:'jpeg',quality:96,optimizeForSpeed:true});fs.writeFileSync(fn+'.part',Buffer.from(r.data,'base64'));fs.renameSync(fn+'.part',fn);n++;if(n%100==0)console.log(`w${wi} ${f-s+1}/${e-s} ${((Date.now()-t0)/n).toFixed(0)}ms/frame`);}
+console.log(`w${wi} done ${n} frames ${((Date.now()-t0)/1000).toFixed(0)}s`);await br.close();srv.close();})();
