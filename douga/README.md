@@ -30,7 +30,7 @@ python3 tools/make_tex.py                       # 写真を縦長に切り抜い
 python3 tools/audio.py                          # 曲の編集と効果音 → work/mix_raw.wav
 node tools/still.js work/st 46,110,160          # 確認用の静止画（数字は拍）
 for i in 0 1 2 3; do node tools/render.js work/frames $i 4 & done; wait   # 全2,486コマ（4並列で約4分）
-tools/encode.sh work/frames work/mix_raw.wav work/yokoku.mp4 20 slow
+tools/encode.sh work/frames work/mix_raw.wav work/yokoku.mp4 23 medium
 ```
 
 必要なもの：Node.js、Playwright（Chromium）、Python 3（numpy・scipy・Pillow）、ffmpeg

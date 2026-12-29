@@ -7,7 +7,7 @@ const dec=(t,k)=>t<0?0:Math.exp(-t*k);
 let G;
 
 /* ================= picture track ================= */
-const FLAT={sh:[0,0,.10,.9],gr:[1,1,1,0]};
+const FLAT={sh:[0,0,0,.9],gr:[1,1,1,0]};
 const DARK={gr:[.62,1.12,.25,0],sh:[.5,.6,.55,.5]};
 const shots=[
  // ---- hook
